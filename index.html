@@ -523,7 +523,6 @@
         .slim .petal-grow { margin: 0 !important; } .slim .petal-grow [data-lotus] { width: 50px; height: 33px; }
         .slim button { min-height: 46px; padding: 8px 16px; }
         #sadhu:not(.big) #sadhu-line { font-size: 16px; line-height: 1.4; }
-        #sweep-left, #sweep-right { display: none; }
         @media (max-width: 640px) { #next-offer { top: 38%; } } @media (max-height: 480px) { #next-offer { top: 30%; } }
         #quality-toggle .bars { width: 16px; height: 16px; fill: #fcd34d; }
         #quality-toggle[data-level="medium"] .bars rect:nth-child(3), #quality-toggle[data-level="low"] .bars rect:nth-child(n+2) { opacity: .25; }
@@ -535,6 +534,19 @@
         .picture-set button[aria-pressed="true"] { background: rgba(217,164,65,.32); border-color: #fcd34d; color: #fff; font-weight: 600; }
         @media (max-height: 640px) { #start-overlay .mx-auto.w-16 { display: none; } #start-overlay .mb-5 { margin-bottom: 12px; } }
         @media (max-height: 480px) and (orientation: landscape) { body:not(.facing) #sadhu.plain { justify-content: center; padding: 0 10px; top: 104px; } body:not(.facing) #sadhu.plain .sadhu-in { max-width: 60vw; text-align: center; } }
+        #board-touch { position: fixed; left: 0; top: 0; z-index: 22; pointer-events: none; opacity: 0; transition: opacity .6s; }
+        #board-touch.on { opacity: 1; }
+        #board-touch i { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; border: 3px solid #ffd978; box-shadow: 0 0 16px rgba(255,205,100,.7), inset 0 0 12px rgba(255,205,100,.45); animation: boardRing 1.9s ease-out infinite; }
+        .touch-hand { position: absolute; left: -16px; top: -2px; width: 48px; height: 56px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.5)); animation: boardTap 1.9s ease-in-out infinite; }
+        #board-touch:not(.on) * { animation: none; }
+        @keyframes boardRing { 0%, 30% { transform: scale(.35); opacity: 0; } 42% { opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+        @keyframes boardTap { 0%, 100% { transform: translateY(9px); } 35% { transform: translateY(0) scale(.94); } }
+        #sweep-hint { padding: 0 14px; } #sweep-end { white-space: nowrap; }
+        #sweep-panel.slim #sweep-end { padding: 8px 10px; } #sweep-panel.slim #sweep-left, #sweep-panel.slim #sweep-right { flex: 0 0 50px; padding: 8px 4px; }
+        #sweep-panel.slim > .parchment-card { max-width: calc(100vw - 20px); } #sweep-panel.slim .flex { flex: 1 1 auto; }
+        @media (max-width: 640px) { #action-prompt { width: max-content; max-width: calc(100vw - 24px); white-space: normal; border-radius: 26px; text-align: center; padding: 10px 18px; } #action-prompt * { white-space: normal; } }
+        #sweep-left, #sweep-right { transition: border-color 1s, box-shadow 1s, color 1s; font-size: 24px; line-height: 1; }
+        #sweep-panel .glow { border-color: #ffd978; color: #ffe7a8; box-shadow: 0 0 14px rgba(255,205,100,.55); }
     </style>
     <!-- the parts of Tailwind CSS 3.4.10 that this page uses, MIT License -->
     <style>/*! tailwindcss v3.4.10 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]{display:none}*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.bottom-4{bottom:1rem}.bottom-40{bottom:10rem}.left-0{left:0}.left-1\/2{left:50%}.left-4{left:1rem}.right-0{right:0}.right-3{right:.75rem}.top-0{top:0}.top-1\/2{top:50%}.top-3{top:.75rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-36{height:9rem}.h-4{height:1rem}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-4{width:1rem}.w-full{width:100%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-amber-300\/10{border-color:rgba(252,211,77,.1)}.border-amber-300\/20{border-color:rgba(252,211,77,.2)}.border-amber-300\/25{border-color:rgba(252,211,77,.25)}.border-amber-300\/30{border-color:rgba(252,211,77,.3)}.border-amber-300\/35{border-color:rgba(252,211,77,.35)}.border-amber-300\/40{border-color:rgba(252,211,77,.4)}.border-amber-300\/60{border-color:rgba(252,211,77,.6)}.bg-\[\#1a120b\]{--tw-bg-opacity:1;background-color:rgb(26 18 11/var(--tw-bg-opacity))}.bg-amber-200\/60{background-color:hsla(48,97%,77%,.6)}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity))}.bg-amber-400\/10{background-color:rgba(251,191,36,.1)}.bg-black\/20{background-color:rgba(0,0,0,.2)}.bg-black\/25{background-color:rgba(0,0,0,.25)}.bg-black\/35{background-color:rgba(0,0,0,.35)}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.from-\[\#1a120b\]\/95{--tw-gradient-from:rgba(26,18,11,.95) var(--tw-gradient-from-position);--tw-gradient-to:rgba(26,18,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-\[\#140e08\]\/95{--tw-gradient-to:rgba(20,14,8,.95) var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-14{padding-left:3.5rem;padding-right:3.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.pr-12{padding-right:3rem}.pr-6{padding-right:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity))}.text-amber-100\/80{color:hsla(48,96%,89%,.8)}.text-amber-100\/85{color:hsla(48,96%,89%,.85)}.text-amber-100\/90{color:hsla(48,96%,89%,.9)}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity))}.text-amber-200\/70{color:hsla(48,97%,77%,.7)}.text-amber-200\/75{color:hsla(48,97%,77%,.75)}.text-amber-200\/80{color:hsla(48,97%,77%,.8)}.text-amber-200\/90{color:hsla(48,97%,77%,.9)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity))}.text-amber-300\/80{color:rgba(252,211,77,.8)}.text-amber-50{--tw-text-opacity:1;color:rgb(255 251 235/var(--tw-text-opacity))}.text-amber-50\/85{color:rgba(255,251,235,.85)}.text-amber-50\/95{color:rgba(255,251,235,.95)}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.\!shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1)!important;--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)!important;box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)!important}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-\[0_0_8px_\#fcd34d\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_\#fcd34d\]{--tw-shadow:0 0 8px #fcd34d;--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-500{transition-duration:.5s}.duration-700{transition-duration:.7s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-amber-50:hover{--tw-text-opacity:1;color:rgb(255 251 235/var(--tw-text-opacity))}@media (min-width:640px){.sm\:bottom-12{bottom:3rem}.sm\:inline{display:inline}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-3\.5{padding-left:.875rem;padding-right:.875rem}.sm\:py-2{padding-top:.5rem;padding-bottom:.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style>
@@ -793,6 +805,9 @@
         </div>
     </div>
 
+    <!-- A finger that shows that a board can be touched -->
+    <div id="board-touch" aria-hidden="true"><i></i><div class="touch-hand"><svg viewBox="0 0 48 56" fill="#fff6df" stroke="#6b4522" stroke-width="2" stroke-linejoin="round"><path d="M17 31V8a4.2 4.2 0 0 1 8.4 0v15l2-.6a4 4 0 0 1 4.9 2.4 4 4 0 0 1 5.6 2 4 4 0 0 1 5.3 3.9V40c0 8-5.6 14-13.4 14-6 0-9.6-2.4-12.6-7L8.500 35.500a3.900 3.900 0 0 1 6-4.900z"/></svg></div></div>
+
     <!-- Sweeping the maluwa -->
     <div id="sweep-hint" class="fixed inset-x-0 z-30 text-center pointer-events-none transition-opacity duration-700" style="opacity:0;top:22%"><span class="inline-block parchment-card rounded-full px-5 py-2.5 text-sm text-amber-50" data-t="sweepHint"></span></div>
     <div id="sweep-panel" class="hidden fixed inset-x-0 bottom-0 z-40 flex justify-center p-3 pointer-events-none">
@@ -800,9 +815,9 @@
             <div data-grow="sweep" class="petal-grow hidden"><span data-lotus></span><p></p></div>
             <p id="sweep-text" class="text-sm text-amber-50/95 leading-relaxed mb-2" role="status"></p>
             <div class="flex gap-2">
-                <button id="sweep-left" hidden type="button" data-tip="left" class="w-14 h-12 rounded-2xl text-lg cursor-pointer border border-amber-300/35 bg-white/5 hover:bg-white/10 text-amber-100">‹</button>
+                <button id="sweep-left" type="button" data-tip="left" class="w-14 h-12 rounded-2xl text-lg cursor-pointer border border-amber-300/35 bg-white/5 hover:bg-white/10 text-amber-100">‹</button>
                 <button id="sweep-end" type="button" class="flex-1 h-12 rounded-2xl text-sm font-medium cursor-pointer border border-amber-300/35 bg-white/5 hover:bg-white/10 text-amber-100"><span data-t="sweepEnd"></span></button>
-                <button id="sweep-right" hidden type="button" data-tip="right" class="w-14 h-12 rounded-2xl text-lg cursor-pointer border border-amber-300/35 bg-white/5 hover:bg-white/10 text-amber-100">›</button>
+                <button id="sweep-right" type="button" data-tip="right" class="w-14 h-12 rounded-2xl text-lg cursor-pointer border border-amber-300/35 bg-white/5 hover:bg-white/10 text-amber-100">›</button>
             </div>
         </div>
     </div>
@@ -6541,11 +6556,11 @@
                 const X = (v) => (v + BODHI.r) * k, dx = bx - ax, dz = bz - az, len = Math.hypot(dx, dz);
                 const nx = -dz / len, nz = dx / len;
                 g.lineCap = "round";
-                g.lineWidth = 88;
+                g.lineWidth = 72;
                 g.strokeStyle = "rgba(236,218,180,0.20)";
                 g.beginPath(); g.moveTo(X(ax), X(az)); g.lineTo(X(bx), X(bz)); g.stroke();
                 for (let i = -7; i <= 7; i++) {
-                    const s = i * 0.055;
+                    const s = i * 0.044;
                     g.lineWidth = 1.6;
                     g.strokeStyle = i % 2 ? "rgba(120,88,48,0.26)" : "rgba(255,247,224,0.42)";
                     g.beginPath(); g.moveTo(X(ax + nx * s), X(az + nz * s)); g.lineTo(X(bx + nx * s), X(bz + nz * s)); g.stroke();
@@ -6553,17 +6568,24 @@
                 bodhi.sandTex.needsUpdate = true;
             }
 
-            const SWEEP_ENOUGH = 60; // so many leaves open the petal: a few easy strokes
+            const SWEEP_LEAVES = 190; // leaves on the sand at the start, all round the tree
+            const SWEEP_ENOUGH = 0.75; // this part of them brought to the edge opens the petal (the first version asked for 0.93). More = longer, less = shorter
+            const LEAF_EVERY = 10; // about so many seconds between two leaves coming down: one leaf at a time, never a shower
             function updateBodhi(dt) {
                 if (!bodhi) return;
                 const b = bodhi, sweeping = currentActivity === "sweeping";
                 if (sweeping) {
                     // the visitor stands at the edge, looking down at the sand
+                    // the view turns only with the arrows. When the sand in front is clean, one arrow glows softly
+                    let here = 0;
+                    b.leaves.forEach((l) => { if (l.in && l.y <= 0 && Math.abs(angleTo(b.angle, Math.atan2(l.x, l.z))) < 0.45) here++; });
+                    document.getElementById(b.way < 0 ? "sweep-left" : "sweep-right").classList.toggle("glow", !b.done && b.swept > 0 && here < 9);
+                    document.getElementById(b.way < 0 ? "sweep-right" : "sweep-left").classList.remove("glow");
                     b.angleNow += (b.angle - b.angleNow) * Math.min(1, dt * 2.2);
                     const portrait = window.innerHeight > window.innerWidth;
                     const cx = Math.sin(b.angleNow), cz = Math.cos(b.angleNow);
-                    camera.position.set(BODHI.x + cx * (portrait ? 7.5 : 6.6), portrait ? 5.4 : 3.7, BODHI.z + cz * (portrait ? 7.5 : 6.6));
-                    camera.lookAt(BODHI.x + cx * (portrait ? 2.5 : 2.2), 0.05, BODHI.z + cz * (portrait ? 2.5 : 2.2));
+                    camera.position.set(BODHI.x + cx * (portrait ? 6.7 : 5.9), portrait ? 3.7 : 2.7, BODHI.z + cz * (portrait ? 6.7 : 5.9));
+                    camera.lookAt(BODHI.x + cx * 2.3, portrait ? 0.35 : 0.3, BODHI.z + cz * 2.3);
                     b.broom.visible = true;
                     const ox = b.tip.x, oz = b.tip.z;
                     b.glide = Math.max(0, (b.glide || 0) - dt);
@@ -6583,9 +6605,8 @@
                             if (l.y > 0.05) return;
                             const t = THREE.MathUtils.clamp(((l.x - ox) * dx + (l.z - oz) * dz) / (d * d), 0, 1);
                             const px = l.x - (ox + dx * t), pz = l.z - (oz + dz * t), q = Math.hypot(px, pz);
-                            if (q < 0.5) {
-                                if (!l.swept) { l.swept = true; b.swept++; }
-                                const f = 1 - q / 0.75, rr = Math.hypot(l.x, l.z) || 1;
+                            if (q < 0.37) {
+                                const f = 1 - q / 0.52, rr = Math.hypot(l.x, l.z) || 1;
                                 l.vx = (dx / d) * sp * f * 0.95 + (px / (q + 0.05)) * 0.35 + (l.x / rr) * 0.45;
                                 l.vz = (dz / d) * sp * f * 0.95 + (pz / (q + 0.05)) * 0.35 + (l.z / rr) * 0.45;
                                 l.spin = (Math.random() - 0.5) * 9;
@@ -6593,22 +6614,29 @@
                         });
                     }
                     sweepSound(at ? Math.min(1, d / Math.max(dt, 0.008) / 3) : 0);
-                    // now and then another leaf comes down
+                    // now and then a single leaf comes slowly down
                     b.drop -= dt;
-                    if (b.drop < 0 && !b.done) {
-                        b.drop = 5 + Math.random() * 4;
+                    if (b.drop < 0) {
                         const l = b.leaves[(Math.random() * b.leaves.length) | 0];
-                        if (Math.hypot(l.x, l.z) > BODHI.r - 0.4) {
-                            const a = b.angleNow + (Math.random() - 0.5) * 1.6, r = 1.7 + Math.random() * 1.9;
-                            l.x = Math.sin(a) * r; l.z = Math.cos(a) * r; l.y = 3.4; l.vx = l.vz = 0;
+                        if (!l.in && !l.vx && Math.hypot(l.x, l.z) > BODHI.r - 0.6) {
+                            const a = b.angleNow + (Math.random() - 0.5) * 1.5, r = 1.8 + Math.random() * 2.0;
+                            l.x = Math.sin(a) * r; l.z = Math.cos(a) * r; l.y = 3.6 + Math.random() * 0.5; l.vx = l.vz = 0;
+                            l.in = true;
+                            l.fall = Math.random() * 6.28;
+                            b.drop = LEAF_EVERY * (0.8 + Math.random() * 0.4);
                         }
                     }
                 } else if (b.broom.visible) b.broom.visible = false;
 
-                let moved = b.dirty, left = 0;
+                let moved = b.dirty;
                 b.dirty = false;
                 b.leaves.forEach((l) => {
-                    if (l.y > 0) { l.y = Math.max(0, l.y - dt * 0.55); l.x += Math.sin(l.y * 3) * dt * 0.25; l.turn += dt * 0.7; moved = true; }
+                    if (l.y > 0) { // it sways from side to side on its way
+                        const q = l.y * 2.6 + l.fall, k = Math.min(1, l.y * 2);
+                        l.y = Math.max(0, l.y - dt * (0.42 + 0.16 * Math.sin(q * 2)));
+                        l.x += Math.cos(q) * dt * 0.35 * k; l.z += Math.sin(q * 0.8 + 1) * dt * 0.2 * k; l.turn += dt * 0.5 * k;
+                        moved = true;
+                    }
                     if (l.vx || l.vz) {
                         l.x += l.vx * dt; l.z += l.vz * dt; l.turn += l.spin * dt;
                         const k = Math.exp(-dt * 5.5);
@@ -6619,19 +6647,13 @@
                         if (r < 1.52) { const m = 1.52 / Math.max(r, 0.01); l.x *= m; l.z *= m; }
                         moved = true;
                     }
-                    if (Math.hypot(l.x, l.z) < BODHI.r - 0.5) left++;
+                    if (l.in && l.y <= 0 && Math.hypot(l.x, l.z) > BODHI.r - 0.5) { l.in = false; if (sweeping) b.swept++; } // brought to the edge
                 });
                 if (moved) placeLeaves();
                 if (sweeping) {
-                    grown.sweep = Math.max(grown.sweep, Math.min(1, b.swept / SWEEP_ENOUGH));
-                    if (b.done) b.leaves.forEach((l) => { // a soft breeze takes the rest to the edge
-                        const r = Math.hypot(l.x, l.z);
-                        if (r > BODHI.r - 0.3 || l.y > 0) return;
-                        const k = 1 + (0.9 * dt) / r;
-                        l.x *= k; l.z *= k; l.turn += dt * 0.8; b.dirty = true;
-                    });
+                    grown.sweep = Math.max(grown.sweep, Math.min(1, b.swept / b.need));
                 }
-                if (sweeping && !b.done && b.swept >= SWEEP_ENOUGH) {
+                if (sweeping && !b.done && b.swept >= b.need) {
                     b.done = true;
                     document.getElementById("sweep-text").textContent = tr("sweepDone");
                     goodDeed("sweep");
@@ -6662,9 +6684,10 @@
                 b.angle = b.angleNow = Math.atan2(player.position.x - BODHI.x, player.position.z - BODHI.z);
                 b.want.set(Math.sin(b.angle) * 2.6, 0.05, Math.cos(b.angle) * 2.6);
                 b.tip.copy(b.want);
-                if (leftOnSand() < 70) scatterLeaves(130); // the tree has let more leaves fall
-                b.leaves.slice(130, 200).forEach((l) => { const a = b.angle + (Math.random() - 0.5) * 1.0, r = 1.85 + Math.random() * 2.0; l.x = Math.sin(a) * r; l.z = Math.cos(a) * r; l.y = l.vx = l.vz = 0; }); // and many of them just here
-                b.leaves.forEach((l) => { l.swept = false; });
+                if (leftOnSand() < SWEEP_LEAVES * 0.8) scatterLeaves(SWEEP_LEAVES); // the tree has let more leaves fall
+                b.leaves.forEach((l) => { l.in = Math.hypot(l.x, l.z) < BODHI.r - 0.5; });
+                b.need = Math.round(leftOnSand() * SWEEP_ENOUGH);
+                b.drop = 5;
                 b.dirty = true;
                 b.done = false;
                 b.swept = 0;
@@ -6677,10 +6700,12 @@
                 ["action-prompt", "joystick-zone", "reticle", "desktop-hint"].forEach((i) => document.getElementById(i)?.classList.add("hidden"));
                 if (playerAvatar) playerAvatar.visible = false;
                 camera.fov = 58;
+                camera.near = window.innerHeight > window.innerWidth ? 2.5 : 1.6;
                 camera.updateProjectionMatrix();
             }
 
             function stopSweeping() {
+                camera.near = 0.1;
                 comeAgain("sweep");
                 if (has("sweep")) tidyLeaves();
                 currentActivity = "walking";
@@ -7977,7 +8002,8 @@
                     flowerTitle: "මල් පූජා කළා • සාධු! සාධු! සාධු!", flowerSub: "මේ මල් පරවන සේ මේ කය ද වෙනස් වෙයි.",
                     standUp: "නැගිටින්න", rise: "වැඳ නැගිටින්න",
                     quietText: "නිහඬව විවේකයෙන් සිටින්න. කිසිවක් කළ යුතු නැත. කැමති තාක් වේලා මෙහි සිටින්න.", quiet: "නිහඬව සිටින්න", gQuiet: "බුදුරජාණන් වහන්සේ ඉදිරියේ නිහඬව සිටින්න", gQuietS: "විවේකයට පමණයි, කැමති තාක් වේලා", offer: { water: "ගන්ධ කුටියට පැන් කළයක් ගෙන යන්නත් පුළුවන්. යමුද?", fish: "මාළුන්ට ආහාර දෙන්නත් පුළුවන්. යමුද?", sweep: "බෝ මළුව අමදින්නත් පුළුවන්. යමුද?", flowers: "මල් පූජා කරන්නත් පුළුවන්. යමුද?", lamp: "පහන් පූජා කරන්නත් පුළුවන්. යමුද?", listen: "බුදුරජාණන් වහන්සේගෙන් දහම් අසන්නත් පුළුවන්. යමුද?", talk: "තෙරුන් වහන්සේ නමක් හමුවන්නත් පුළුවන්. යමුද?", breath: "මඳක් භාවනා කරන්නත් පුළුවන්. යමුද?" }, growing: { water: "ඔබ පැන් ගෙන යන විට නෙළුමේ පෙත්ත සෙමින් පිපෙයි.", fish: "ඔබ ආහාර දෙන විට නෙළුමේ පෙත්ත සෙමින් පිපෙයි.", listen: "ඔබ දහම් අසන විට නෙළුමේ පෙත්ත සෙමින් පිපෙයි.", talk: "ඔබ සවන් දෙන විට නෙළුමේ පෙත්ත සෙමින් පිපෙයි.", breath: "ඔබ භාවනා කරන විට නෙළුමේ පෙත්ත සෙමින් පිපෙයි.", sweep: "ඔබ කොළ අමදින විට නෙළුමේ පෙත්ත සෙමින් පිපෙයි." }, grown: "පෙත්ත පිපුණා. කැමති තාක් වේලා රැඳී සිටින්න.", again: { water: "කැමති ඕනෑම වේලාවක නැවත පැමිණ කළය පුරවන්න.", fish: "කැමති ඕනෑම වේලාවක නැවත පැමිණ මාළුන්ට ආහාර දෙන්න.", listen: "කැමති ඕනෑම වේලාවක නැවත පැමිණ ඉතිරි දහම අසන්න.", talk: "කැමති ඕනෑම වේලාවක නැවත පැමිණ තෙරුන් වහන්සේට සවන් දෙන්න.", sweep: "කැමති ඕනෑම වේලාවක නැවත පැමිණ ඉතිරි කොළ අමදින්න." }, breathLater: "කැමති ඕනෑම වේලාවක නැවත පැමිණ භාවනාව සම්පූර්ණ කරන්න.",
-                    sweepText: "එක් එක් කොළය සමඟ සිතේ බරක් ද අතහරින්න.", sweepHint: "ඇඟිල්ලෙන් වැලි මත ඇද කොළ අමදින්න", sweepDone: "මළුව පිරිසිදුයි. සිතත් එසේම සැහැල්ලු වේවා.", sweepEnd: "අවසන් කරන්න", left: "වමට", right: "දකුණට",
+                    touchBoard: "පුවරුවක් ස්පර්ශ කරන්න. එතැනට මග පෙන්වමු.",
+                    sweepText: "එක් එක් කොළය සමඟ සිතේ බරක් ද අතහරින්න.", sweepHint: "කොළ පිටතට අමදින්න. ඊතල ඔබා බෝ රුක වටා යන්න.", sweepDone: "මළුව පිරිසිදුයි. සිතත් එසේම සැහැල්ලු වේවා.", sweepEnd: "අවසන් කරන්න", left: "වමට", right: "දකුණට",
                     exit: "පිටව යන්න", sadhu: "සාධු!", lotusTitle: "පින් නෙළුම", petalOpen: "නෙළුමේ පෙත්තක් පිපුණා.",
                     lotusHow: "ඔබ කරන හැම පින්කමකින්ම මේ නෙළුමේ පෙත්තක් පිපෙයි.", firstPetal: "ඔබේ පින් නෙළුමේ පළමු පෙත්ත පිපුණා.", lotusSome: "රන්වන් පැහැයෙන් ඇත්තේ ඔබ කළ පින්කම් ය. තව එකක් තෝරන්න, එතැනට මග පෙන්වමු.", lotusPick: "එකක් තෝරන්න, එතැනට මග පෙන්වමු.", go: "යමු", later: "පසුව", lotusFull: "නෙළුම සම්පූර්ණයෙන්ම පිපුණා. ඔබේ සිතත් එසේම පිපේවා!",
                     deeds: { water: "ගන්ධ කුටියට පැන් තැබුවා", fish: "මාළුන්ට ආහාර දුන්නා", sweep: "බෝ මළුව ඇමදුවා", flowers: "මල් පූජා කළා", lamp: "පහන් පූජා කළා", listen: "බුදුරජාණන් වහන්සේගේ දහම් ඇසුවා", talk: "තෙරුන් වහන්සේ නමක් සමඟ කතා කළා", breath: "භාවනා කළා" },
@@ -8031,7 +8057,8 @@
                     flowerTitle: "Your flowers have been offered • Sadhu!", flowerSub: "As these flowers fade, so this body also changes.",
                     standUp: "Stand up", rise: "Rise respectfully",
                     quietText: "Simply rest here in silence. There is nothing you need to do. Stay as long as you like.", quiet: "Sit quietly", gQuiet: "Sit quietly before the Buddha", gQuietS: "Just to rest, as long as you like", offer: { water: "You could take water to the Gandhakuti. Shall we go?", fish: "You could feed the fish. Shall we go?", sweep: "You could sweep under the Bodhi tree. Shall we go?", flowers: "You could offer flowers. Shall we go?", lamp: "You could offer lamps. Shall we go?", listen: "You could listen to the Buddha. Shall we go?", talk: "You could meet a thera. Shall we go?", breath: "You could meditate for a while. Shall we go?" }, growing: { water: "As you carry the water, a petal of the lotus slowly opens.", fish: "As you feed the fish, a petal of the lotus slowly opens.", listen: "As you listen, a petal of the lotus slowly opens.", talk: "As you listen, a petal of the lotus slowly opens.", breath: "As you meditate, a petal of the lotus slowly opens.", sweep: "As you sweep, a petal of the lotus slowly opens." }, grown: "The petal has opened. Stay as long as you like.", again: { water: "Come back whenever you like to fill the pot.", fish: "Come back whenever you like to feed the fish.", listen: "Come back whenever you like to hear the rest.", talk: "Come back whenever you like to listen to the thera.", sweep: "Come back whenever you like to sweep the rest." }, breathLater: "Come back whenever you like to finish the meditation.",
-                    sweepText: "With each leaf, let one worry go.", sweepHint: "Drag your finger on the sand to sweep the leaves", sweepDone: "The maluwa is clean. May the mind be as light.", sweepEnd: "Finish", left: "Left", right: "Right",
+                    touchBoard: "Touch a board and we will show you the way.",
+                    sweepText: "With each leaf, let one worry go.", sweepHint: "Sweep the leaves outward. The arrows take you round the tree.", sweepDone: "The maluwa is clean. May the mind be as light.", sweepEnd: "Finish", left: "Left", right: "Right",
                     exit: "Leave", sadhu: "Sadhu!", lotusTitle: "Lotus of merit", petalOpen: "A petal of the lotus has opened.",
                     lotusHow: "Each good deed opens a petal of this lotus.", firstPetal: "The first petal of your lotus has opened.", lotusSome: "The golden ones are done. Choose another and we will show you the way.", lotusPick: "Choose one and we will show you the way.", go: "Let us go", later: "Later", lotusFull: "The lotus is in full bloom. May your mind bloom too!",
                     deeds: { water: "Offered water at the Gandhakuti", fish: "Fed the fish", sweep: "Swept under the Bodhi tree", flowers: "Offered flowers", lamp: "Offered lamps", listen: "Listened to the Buddha's teaching", talk: "Talked with a thera", breath: "Meditated" },
@@ -8543,9 +8570,9 @@
                 pointerNDC.set((clientX / window.innerWidth) * 2 - 1, -(clientY / window.innerHeight) * 2 + 1);
                 raycaster.setFromCamera(pointerNDC, camera);
                 const sign = raycaster.intersectObjects(signPlanks.map((s) => s.hit))[0];
-                if (sign) { goToSign(sign.object.userData.sign); return; }
+                if (sign) { boardUsed(); goToSign(sign.object.userData.sign); return; }
                 const board = raycaster.intersectObjects(placeBoards.filter((b) => b.go && b.sprite.material.opacity > 0.3).map((b) => b.sprite))[0];
-                if (board) { placeBoards.find((b) => b.sprite === board.object).go(); return; }
+                if (board) { boardUsed(); placeBoards.find((b) => b.sprite === board.object).go(); return; }
                 const lamp = raycaster.intersectObjects(lamps.map((l) => l.hit))[0];
                 if (lamp) { if (lamp.distance < 6) startLamps(); else walkTo(LAMPS.x, LAMPS.z + 2.6, LAMPS); return; }
                 const boy = raycaster.intersectObject(sahan.hit)[0];
@@ -9940,8 +9967,8 @@
                 onEl("quiet-btn", "click", startQuiet);
                 onEl("quiet-end-btn", "click", stopListeningToBuddha);
                 onEl("sweep-end", "click", stopSweeping);
-                onEl("sweep-left", "click", () => { bodhi.angle -= 0.7; });
-                onEl("sweep-right", "click", () => { bodhi.angle += 0.7; });
+                onEl("sweep-left", "click", () => { bodhi.angle -= 0.7; bodhi.way = -1; });
+                onEl("sweep-right", "click", () => { bodhi.angle += 0.7; bodhi.way = 1; });
                 onEl("cancel-meditation-btn", "click", leaveMeditation);
                 onEl("stand-buddha-btn", "click", stopListeningToBuddha);
 
@@ -10369,7 +10396,7 @@
                 const x = b.canvas.getContext("2d"), text = b.text();
                 x.clearRect(0, 0, 800, 128);
                 const words = lettering(text, 600, LANG === "si" ? 46 : 44, "#fdf0cf", 710);
-                const w = words.w + 76, l = (800 - w) / 2, r = 44;
+                const more = b.go ? 34 : 0, w = words.w + 76 + more, l = (800 - w) / 2, r = 44; // room for the arrow
                 x.beginPath();
                 x.moveTo(l + r, 20); x.arcTo(l + w, 20, l + w, 108, r); x.arcTo(l + w, 108, l, 108, r); x.arcTo(l, 108, l, 20, r); x.arcTo(l, 20, l + w, 20, r);
                 x.closePath();
@@ -10378,7 +10405,12 @@
                 x.strokeStyle = "rgba(240,205,130,0.85)";
                 x.lineWidth = 3;
                 x.stroke();
-                words.draw(x, (800 - words.w) / 2, 66);
+                words.draw(x, (800 - words.w - more) / 2, 66);
+                if (more) {
+                    const e = l + w - 36;
+                    x.strokeStyle = "#f5cf7a"; x.lineWidth = 6; x.lineCap = x.lineJoin = "round";
+                    x.beginPath(); x.moveTo(e - 8, 50); x.lineTo(e + 6, 64); x.lineTo(e - 8, 78); x.stroke();
+                }
                 b.texture.needsUpdate = true;
             }
             function addBoard(px, py, pz, text, size, go) {
@@ -12175,7 +12207,9 @@
             function updateMore(dt) {
                 const free = hasEntered && currentActivity === "walking" && !modalOpen && !demoStep && !guideOpen && !focus && !carrying && !round && !walkPath && !goAsk && !trailWay && !(listTip > 0) && !document.getElementById("sadhu").classList.contains("on");
                 if (moreWait > 0 && free) { moreWait -= dt; if (moreWait <= 0 && !fullBloom()) moreLeft = MORE_TIME; }
-                updateReminders(dt, free || (hasEntered && !!walkPath && !walkPath.where && !walkPath.rounds && !walkPath.then && currentActivity === "walking" && !modalOpen && !demoStep && !guideOpen && !focus && !carrying && !round && !goAsk && !trailWay));
+                const roaming = free || (hasEntered && !!walkPath && !walkPath.where && !walkPath.rounds && !walkPath.then && currentActivity === "walking" && !modalOpen && !demoStep && !guideOpen && !focus && !carrying && !round && !goAsk && !trailWay);
+                updateTouchHint(dt, roaming);
+                updateReminders(dt, roaming);
                 const on = moreLeft > 0 && free && !fullBloom();
                 if (moreLeft > 0) { if (free) moreLeft -= dt; else moreLeft = 0; }
                 if (on) document.querySelector("#lotus-tip span").textContent = tr(lotus.done.length ? "moreMerit" : "firstMerit");
@@ -12183,6 +12217,73 @@
                 moreWasOn = on;
             }
             let moreWasOn = false;
+            // =========================================================================
+            // THE BOARDS CAN BE TOUCHED: a finger with a golden ring on a board that is in view, and one small
+            // line. The first one comes as soon as the visitor walks on from Ānanda Thero. It fades by itself, comes a few times at most, and never again once a board has been touched.
+            // =========================================================================
+            const TOUCH_FIRST = 6; // seconds of free walking before the first hint
+            const TOUCH_AGAIN = 60; // seconds before the next one
+            const TOUCH_TIMES = 4; // so many hints in one visit
+            const TOUCH_TIME = 7; // how long the finger stays
+            let touchLeft = 0, touchWait = TOUCH_FIRST, touchGiven = 0, touchBoard = null, boardTouched = false;
+            const boardSpot = new THREE.Vector3(), boardFace = new THREE.Vector3();
+            let anandaNear = 99, leftAnanda = false, noBoard = 0, lineSaid = false;
+            function watchAnanda() { // near him first, then a step away
+                const a = MONK_DATA.find((m) => m.id === "ananda").pos, d = Math.hypot(player.position.x - a.x, player.position.z - a.z);
+                if (d < 7) anandaNear = Math.min(anandaNear, d);
+                if (anandaNear < 7 && d > anandaNear + 0.5) { leftAnanda = true; touchWait = 0; }
+            }
+            function boardUsed() { boardTouched = true; touchLeft = 0; }
+            function boardOnScreen(o, wood) { // where it stands on the screen, or null when it is not well in view
+                o.getWorldPosition(boardSpot);
+                const d = boardSpot.distanceTo(camera.position);
+                if (d < (wood ? 2 : 5) || d > (wood ? 14 : 16)) return null;
+                if (wood) { // not from behind
+                    o.getWorldDirection(boardFace);
+                    if (boardFace.x * (camera.position.x - boardSpot.x) + boardFace.z * (camera.position.z - boardSpot.z) < d * 0.35) return null;
+                }
+                boardSpot.project(camera);
+                if (boardSpot.z > 1 || Math.abs(boardSpot.x) > 0.86 || boardSpot.y > 0.6 || boardSpot.y < -0.45) return null;
+                return { x: (boardSpot.x + 1) / 2 * window.innerWidth, y: (1 - boardSpot.y) / 2 * window.innerHeight, d };
+            }
+            function updateTouchHint(dt, free) {
+                const el = document.getElementById("board-touch");
+                if (touchLeft > 0) {
+                    touchLeft -= dt;
+                    const at = currentActivity === "walking" && !modalOpen && touchBoard && boardOnScreen(touchBoard.o, touchBoard.wood);
+                    if (!at) touchLeft = 0;
+                    else el.style.transform = `translate(${at.x}px, ${at.y}px)`;
+                }
+                el.classList.toggle("on", touchLeft > 0);
+                if (!leftAnanda && currentActivity === "walking" && !modalOpen) watchAnanda();
+                if (boardTouched || touchLeft > 0 || touchGiven >= TOUCH_TIMES || !free || (touchGiven && guideSeen && listTip < 0 && tipLeft > 0) || listTip > 0 || moreLeft > 0 || document.getElementById("sadhu").classList.contains("on")) return;
+                if (!leftAnanda && player.position.z > 40) return; // the first words are his
+                touchWait -= dt;
+                if (touchWait > 0) return;
+                let best = null;
+                const see = (o, wood) => { const at = boardOnScreen(o, wood); if (at && (!best || at.d < best.d)) best = { o, wood, d: at.d }; };
+                signPlanks.forEach((s) => { if (s.root.visible) see(s.hit, true); });
+                placeBoards.forEach((b) => { if (b.go && !b.thera && b.sprite.material.opacity > 0.6) see(b.sprite, false); });
+                if (!best) { // right after Ānanda Thero the line comes even when no board is in view
+                    if (!leftAnanda || touchGiven) return;
+                    noBoard += dt;
+                    if (noBoard < 2) return;
+                    touchGiven = 1;
+                    touchWait = 0; // the finger follows when a board comes into view
+                    lineSaid = true;
+                    sinceLine = 0;
+                    saySoftly(tr("touchBoard"));
+                    return;
+                }
+                touchBoard = best;
+                touchLeft = TOUCH_TIME;
+                touchWait = TOUCH_AGAIN;
+                touchGiven++;
+                sinceLine = 0; // no other line close to this one
+                if (!lineSaid) saySoftly(tr("touchBoard"));
+                lineSaid = false;
+            }
+
             // =========================================================================
             // GENTLE REMINDERS OF GOOD DEEDS: one small line that fades by itself, near a place that the
             // visitor has not yet used, or after some time of wandering. Never during a talk, a teaching,
